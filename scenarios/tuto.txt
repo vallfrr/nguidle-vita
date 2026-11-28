@@ -1,0 +1,21 @@
+# Hand-written: a new game's first tutorial steps in console mode (run with KEEP_SAVES unset, no fixture).
+0 mark boot
+0 click Create New Game
+20 click Slot 1
+40 click Create New Game
+150 click PLAY
+400 mark tuto
+400 shot
+460 pad a
+520 shot
+580 pad a
+640 shot
+700 pad a
+760 shot
+820 pad a
+880 shot
+940 pad a
+1000 shot
+1060 pad a
+1120 shot
+1180 end
