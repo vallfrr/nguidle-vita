@@ -26,5 +26,9 @@
 620 pad d
 630 pad d
 670 shot
-700 pad h
-760 end
+700 pad v
+710 pad v
+720 pad v
+750 shot
+770 pad h
+830 end

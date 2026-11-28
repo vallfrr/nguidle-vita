@@ -1,0 +1,11 @@
+# Hand-written: the Welcome Back screen of a late save (FIXTURE=<save> KEEP_SAVES=1).
+0 mark boot
+0 click Load Autosave
+150 shot
+180 pad v
+190 pad v
+200 pad v
+230 shot
+260 pad d
+290 shot
+320 end
