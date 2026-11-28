@@ -1,0 +1,30 @@
+# Hand-written: the L menu list on the console (FIXTURE=<full save> KEEP_SAVES=1).
+0 mark boot
+0 click Load Autosave
+120 click On To The Game!
+300 mark list
+300 menu 0
+360 pad H
+420 shot
+450 pad d
+460 pad d
+470 pad d
+480 pad d
+490 pad d
+500 pad d
+510 pad d
+520 pad d
+530 pad d
+540 pad d
+550 pad d
+560 pad d
+570 pad d
+580 pad d
+590 pad d
+600 pad d
+610 pad d
+620 pad d
+630 pad d
+670 shot
+700 pad h
+760 end
