@@ -1,0 +1,9 @@
+# Hand-written: two minutes on one page of a late save, to measure logic and memory (FIXTURE=<save> KEEP_SAVES=1).
+0 mark boot
+0 click Load Autosave
+120 click On To The Game!
+300 mark idle
+300 menu 0
+3900 mark adventure
+3900 menu 3
+7500 end
