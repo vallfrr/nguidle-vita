@@ -1,0 +1,53 @@
+# Hand-written: a late save in console mode at 120 %: the L list, every page (R), Start, Select (FIXTURE=<late save>).
+0 mark boot
+0 click Load Autosave
+120 click On To The Game!
+300 mark pages
+300 menu 0
+360 shot
+400 pad H
+440 shot
+460 pad d
+470 pad d
+480 pad r
+500 shot
+520 pad h
+580 shot
+600 pad n
+660 shot
+690 pad n
+750 shot
+780 pad n
+840 shot
+870 pad n
+930 shot
+960 pad n
+1020 shot
+1050 pad n
+1110 shot
+1140 pad n
+1200 shot
+1230 pad n
+1290 shot
+1320 pad n
+1380 shot
+1410 pad n
+1470 shot
+1500 pad n
+1560 shot
+1590 pad n
+1650 shot
+1680 pad n
+1740 shot
+1770 pad n
+1830 shot
+1860 menu 1
+1920 shot
+1940 pad v
+1980 shot
+2010 pad S
+2070 shot
+2100 pad b
+2130 pad I
+2190 shot
+2220 end
