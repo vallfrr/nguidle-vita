@@ -1,4 +1,4 @@
-# Hand-written: a late save in console mode at 120 %: the L list, every page (R), Start, Select (FIXTURE=<late save>).
+# Hand-written: a fully unlocked late save in console mode at 120 % (FIXTURE=<save> KEEP_SAVES=1): L list, every page (R), Start, Select.
 0 mark boot
 0 click Load Autosave
 120 click On To The Game!
@@ -9,45 +9,99 @@
 440 shot
 460 pad d
 470 pad d
-480 pad r
-500 shot
-520 pad h
-580 shot
-600 pad n
+480 pad d
+490 pad d
+500 pad d
+510 pad d
+520 pad d
+530 pad d
+540 pad d
+550 pad d
+560 pad d
+570 pad d
+580 pad d
+590 pad d
+600 pad d
+610 pad d
+620 pad d
+630 pad d
 660 shot
-690 pad n
-750 shot
-780 pad n
-840 shot
-870 pad n
-930 shot
-960 pad n
-1020 shot
-1050 pad n
-1110 shot
-1140 pad n
-1200 shot
-1230 pad n
-1290 shot
-1320 pad n
-1380 shot
-1410 pad n
-1470 shot
-1500 pad n
-1560 shot
-1590 pad n
-1650 shot
-1680 pad n
-1740 shot
-1770 pad n
-1830 shot
-1860 menu 1
-1920 shot
-1940 pad v
-1980 shot
-2010 pad S
-2070 shot
-2100 pad b
-2130 pad I
-2190 shot
-2220 end
+680 pad h
+740 pad n
+800 shot
+830 pad n
+890 shot
+920 pad n
+980 shot
+1010 pad n
+1070 shot
+1100 pad n
+1160 shot
+1190 pad n
+1250 shot
+1280 pad n
+1340 shot
+1370 pad n
+1430 shot
+1460 pad n
+1520 shot
+1550 pad n
+1610 shot
+1640 pad n
+1700 shot
+1730 pad n
+1790 shot
+1820 pad n
+1880 shot
+1910 pad n
+1970 shot
+2000 pad n
+2060 shot
+2090 pad n
+2150 shot
+2180 pad n
+2240 shot
+2270 pad n
+2330 shot
+2360 pad n
+2420 shot
+2450 pad n
+2510 shot
+2540 pad n
+2600 shot
+2630 pad n
+2690 shot
+2720 pad n
+2780 shot
+2810 pad n
+2870 shot
+2900 pad n
+2960 shot
+2990 pad n
+3050 shot
+3080 pad n
+3140 shot
+3170 pad n
+3230 shot
+3260 pad n
+3320 shot
+3350 pad n
+3410 shot
+3440 pad n
+3500 shot
+3530 pad n
+3590 shot
+3620 pad n
+3680 shot
+3710 pad n
+3770 shot
+3800 pad n
+3860 shot
+3890 pad n
+3950 shot
+3980 pad S
+4040 shot
+4060 pad b
+4090 pad I
+4150 shot
+4180 end
