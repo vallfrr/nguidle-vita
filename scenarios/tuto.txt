@@ -3,6 +3,9 @@
 0 click Create New Game
 20 click Slot 1
 40 click Create New Game
+110 shot
+130 pad v
+145 shot
 150 click PLAY
 400 mark tuto
 400 shot
