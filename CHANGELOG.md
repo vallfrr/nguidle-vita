@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-23
+
+- Use engine `v0.12.29`: the achievements page opens at once (it stopped the game for a third of a second), and the title starts on Load Game when a slot is used and there is no autosave.
+
 ## [0.2.2] - 2026-12-23
 
 - Use engine `v0.12.28`: the d-pad and the stick go where they point on every page, each page opens on the control one comes for, circle returns to the page one came from, and pages open faster (45 ms on average instead of 136). A save in Sadistic keeps up with real time. The game is saved three seconds after the last press.
