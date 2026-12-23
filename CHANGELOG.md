@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-23
+
+- Use engine `v0.12.30`: a late game is lighter on every page. With every NGU running it could fall to half of real time; it now keeps 95 % or more. Save Game and Load Game open four times faster when the slots are used.
+
 ## [0.2.3] - 2026-12-23
 
 - Use engine `v0.12.29`: the achievements page opens at once (it stopped the game for a third of a second), and the title starts on Load Game when a slot is used and there is no autosave.
