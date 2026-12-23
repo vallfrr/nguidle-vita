@@ -451,6 +451,38 @@ static void setup_draw_state(void) {
     glEnableClientState(GL_COLOR_ARRAY);
 }
 
+// The clocks the game runs at; asked again now and then in case the console changed them while it slept.
+static void set_clocks(void) {
+#ifdef NGU_VITA_FAST_CLOCKS
+    scePowerSetArmClockFrequency(444);
+    scePowerSetGpuClockFrequency(222);
+#else
+    scePowerSetArmClockFrequency(333);
+    scePowerSetGpuClockFrequency(166);
+#endif
+    scePowerSetBusClockFrequency(222);
+    scePowerSetGpuXbarClockFrequency(166);
+}
+
+// The game cannot start: say why in the console's own message box, then close.
+static void start_failed(int code) {
+    char text[256];
+    snprintf(text, sizeof text, code == 1 ? "The game data is missing or damaged. Copy ngu.pak, prepared on your computer, to " DATA_DIR "/ngu.pak."
+             : "The game data cannot be read (error %d). Prepare ngu.pak again on your computer and copy it to " DATA_DIR "/ngu.pak.", code);
+    SceMsgDialogUserMessageParam message = {.buttonType = SCE_MSG_DIALOG_BUTTON_TYPE_OK, .msg = (const SceChar8 *)text};
+    SceMsgDialogParam param;
+    sceMsgDialogParamInit(&param);
+    param.mode = SCE_MSG_DIALOG_MODE_USER_MSG;
+    param.userMsgParam = &message;
+    int shown = sceMsgDialogInit(&param);
+    hlog("[host] start failed: %s (dialog 0x%08x)\n", text, (unsigned)shown);
+    while (shown >= 0 && sceMsgDialogGetStatus() == SCE_COMMON_DIALOG_STATUS_RUNNING) {
+        glClear(GL_COLOR_BUFFER_BIT);
+        vglSwapBuffers(GL_TRUE);
+    }
+    sceKernelExitProcess(0);
+}
+
 // The picture the console shows while it starts the application stays on screen while the scene is read (about 8 s).
 static void loading_picture(void) {
     setup_draw_state();
@@ -720,16 +752,9 @@ static int game_thread(SceSize args, void *argp) {
     hlog("[host] Starting %s\n", PROFILE_DIR);
     sceTouchSetSamplingState(SCE_TOUCH_PORT_FRONT, SCE_TOUCH_SAMPLING_STATE_START);
     sceCtrlSetSamplingMode(SCE_CTRL_MODE_ANALOG);
-#ifdef NGU_VITA_FAST_CLOCKS
-    scePowerSetArmClockFrequency(444);
-    scePowerSetGpuClockFrequency(222);
-#else
-    scePowerSetArmClockFrequency(333);
-    scePowerSetGpuClockFrequency(166);
-#endif
-    scePowerSetBusClockFrequency(222);
-    scePowerSetGpuXbarClockFrequency(166);
-    hlog("[host] Clocks CPU=%d MHz GPU=%d MHz\n", scePowerGetArmClockFrequency(), scePowerGetGpuClockFrequency());
+    set_clocks();
+    int cpu_mhz = scePowerGetArmClockFrequency();
+    hlog("[host] Clocks CPU=%d MHz GPU=%d MHz\n", cpu_mhz, scePowerGetGpuClockFrequency());
 
     SceKernelFreeMemorySizeInfo info = {.size = sizeof info};
     sceKernelGetFreeMemorySize(&info);
@@ -754,11 +779,7 @@ static int game_thread(SceSize args, void *argp) {
     int r = ngu_init(DATA_DIR, 960, 544);
     hlog("[host] ngu_init -> %d in %llu ms\n", r, (unsigned long long)((now_us() - load_start) / 1000));
     if (r != 0) {
-        for (;;) {
-            glClearColor(0.5f, 0, 0, 1);
-            glClear(GL_COLOR_BUFFER_BIT);
-            vglSwapBuffers(GL_FALSE);
-        }
+        start_failed(r);
     }
     sceKernelGetFreeMemorySize(&info);
     hlog("[host] Free user RAM after initialization: %d MiB\n", (int)(info.size_user >> 20));
@@ -816,6 +837,7 @@ static int game_thread(SceSize args, void *argp) {
         static uint64_t awake;
         if (now - awake > 10000000) {
             awake = now;
+            if (scePowerGetArmClockFrequency() != cpu_mhz) set_clocks();
             if (scePowerIsPowerOnline()) sceKernelPowerTick(SCE_KERNEL_POWER_TICK_DISABLE_AUTO_SUSPEND);
         }
         int res = atomic_exchange(&g_ime_res, 0);
