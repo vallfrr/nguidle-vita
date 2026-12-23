@@ -67,6 +67,20 @@ print(f"{len(rows)} frames, {rows[-1].get('tick', 0)} ticks | work ms p50 {out['
 for k in ("logic_us", "layout_us", "emit_us", "draw_us", "swap_us", "upload_us"):
     if any(r.get(k) for r in rows): print(f"  {k[:-3]:>7}: p50 {q([r.get(k, 0) / 1000 for r in rows], .5):.1f} p99 {q([r.get(k, 0) / 1000 for r in rows], .99):.1f} ms")
 
+# game time against real time (30 game ticks a second), once the save is open: below 1 the game falls behind for good
+if "t_us" in rows[0]:
+    phases = {}
+    for r in rows: phases.setdefault(mark_of(r), []).append(r)
+    def pace(rs):
+        real = (rs[-1]["t_us"] - rs[0]["t_us"]) / 1e6
+        return (rs[-1]["tick"] - rs[0]["tick"]) / 30 / real if real > 1 else None, real
+    played = [r for r in rows if mark_of(r) not in ("start", "boot")]
+    speed, real = pace(played) if played else (None, 0)
+    if speed is not None:
+        out["speed"] = round(speed, 4)
+        slow = sorted((p[0], name) for name, rs in phases.items() if name not in ("start", "boot") and (p := pace(rs))[0] is not None and p[0] < .99)
+        print(f"game speed {100 * speed:.1f}% of real time, {(1 - speed) * real:.1f} s behind after {real:.0f} s" + ("; slowest: " + ", ".join(f"{n} {100 * v:.0f}%" for v, n in slow[:6]) if slow else ""))
+
 # per phase (mark): worst phases first
 ph = {}
 for r, m in zip(rows, ms): ph.setdefault(mark_of(r), []).append(m)

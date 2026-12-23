@@ -2,7 +2,13 @@
 
 ## [Unreleased]
 
-- Console mode on the console (M5): the host hands the raw buttons and sticks to the engine (`ngu_gamepad`), which decodes them. The mode is always on, scale 120 % by default (100 to 130 in Settings, page 2), Start opens Settings, Select opens Info 'n Stuff, triangle shows or hides the information, square is the right click, R held gives the game's keyboard shortcuts (R + L changes the page of the adventure skills), the right stick moves a free cursor, a number pad in the game's style replaces the system keyboard for numbers, the 4G's Sellout Shop button is in Info 'n Stuff, and the tutorial prompts show the buttons. Engine `v0.12.8`. The build option `NGU_VITA_SLICE_MS` (milliseconds of game simulation per display frame, 0 = off) is available for measurements.
+## [0.2.0] - 2026-12-23
+
+- Use engine `v0.12.25`. The game keeps its real speed on every page (it could fall to 64 %), opens in a fraction of the time, holds for about 0.1 s at an autosave instead of 0.2 to 0.34 s, and announces a save that cannot be written. Every page was laid out again for the screen, every control is reached with the d-pad, and the texts name the console's buttons. The previous `ngu.pak` still works; one prepared again is smaller and opens faster.
+- The right stick scrolls (no free cursor), and the scale is 100, 110 or 120 %.
+- `tools/vita-trace.py` reports the game's speed against real time and `tools/vita-budget.py` fails under 99 % (scenario `speed`). New scenario `menus` captures every page. `tools/vita-cycle.sh` drives two consoles, stops when the test save is not uploaded, and downloads a cut screenshot again.
+- The Linux preparation program is packed by a fixed, verified version of `appimagetool`, and the repository check refuses a player's save or profile database.
+- Console mode on the console (M5): the host hands the raw buttons and sticks to the engine (`ngu_gamepad`), which decodes them. The mode is always on, scale 120 % by default (Settings, page 2), Start opens Settings, Select opens Info 'n Stuff, triangle shows or hides the information, square is the right click, R held gives the game's keyboard shortcuts (R + L changes the page of the adventure skills), a number pad in the game's style replaces the system keyboard for numbers, the 4G's Sellout Shop button is in Info 'n Stuff, and the tutorial prompts show the buttons. Engine `v0.12.8`. The build option `NGU_VITA_SLICE_MS` (milliseconds of game simulation per display frame, 0 = off) is available for measurements.
 
 ## [0.1.4] - 2026-11-27
 

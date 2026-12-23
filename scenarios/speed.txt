@@ -1,0 +1,31 @@
+# Game speed on heavy pages, no screenshots (they slow the run): 5 s a page after the save is open.
+0 mark boot
+0 click Load Autosave
+115 click On To The Game!
+300 mark menu0
+300 menu 0
+450 mark menu3
+450 menu 3
+600 mark menu4
+600 menu 4
+750 mark menu8
+750 menu 8
+900 mark menu15
+900 menu 15
+1050 mark menu20
+1050 menu 20
+1200 mark menu41
+1200 menu 41
+1350 mark menu43
+1350 menu 43
+1650 mark menu49
+1650 menu 49
+1800 mark menu52
+1800 menu 52
+1950 mark menu53
+1950 menu 53
+2100 mark menu10
+2100 menu 10
+2250 mark menu55
+2250 menu 55
+2400 end

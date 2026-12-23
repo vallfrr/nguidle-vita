@@ -36,6 +36,12 @@ class BudgetTest(unittest.TestCase):
         self.assertEqual(vita_budget.check({"frames": 5000, "p99": 1.0}, dict(META, scenario="x"), BUDGETS)[0], 2)
         self.assertEqual(vita_budget.check({"frames": 5, "p99": 1.0}, META, BUDGETS)[0], 2)
 
+    def test_game_slower_than_real_time_fails(self):
+        meta = dict(META, scenario="speed")
+        for speed, code in ((1.004, 0), (0.99, 0), (0.7, 1)):
+            self.assertEqual(vita_budget.check({"frames": 5000, "p99": 1.0, "speed": speed}, meta, BUDGETS)[0], code)
+        self.assertEqual(vita_budget.check({"frames": 5000, "p99": 1.0}, meta, BUDGETS)[0], 2)
+
 
 if __name__ == "__main__":
     unittest.main()
