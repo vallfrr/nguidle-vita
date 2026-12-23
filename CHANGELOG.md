@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-23
+
+- Use engine `v0.12.32`: titles and texts keep room around them on every page, and the screen shown after an absence costs less than half as much to draw.
 - Pictures and fonts are read on the third core: the Bottomless Pit no longer holds the game for a third of a second when it opens, and pages open 5 to 10 % faster.
 
 ## [0.2.5] - 2026-12-23
