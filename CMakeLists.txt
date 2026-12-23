@@ -49,7 +49,7 @@ target_link_libraries(ngu
   SceDisplay_stub SceCtrl_stub SceTouch_stub SceGxm_stub SceSysmodule_stub SceCommonDialog_stub
   SceAppMgr_stub SceKernelThreadMgr_stub SceLibKernel_stub SceIofilemgr_stub SceProcessmgr_stub
   SceRtc_stub ScePower_stub SceShaccCg_stub SceIme_stub SceKernelDmacMgr_stub
-  pthread stdc++ m z)
+  png pthread stdc++ m z)
 # Leave space for the SCE module metadata appended by vita-elf-create.
 target_link_options(ngu PRIVATE -Wl,--wrap=invoke_splashscreen -Wl,--defsym=__sce_headroom=0x4000)
 

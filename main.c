@@ -9,6 +9,7 @@
 #include <string.h>
 #include <vitasdk.h>
 #include <vitaGL.h>
+#include <png.h>
 #include "host_log.h"
 #include "engine_api.h"
 #ifdef NGU_VITA_BENCHMARK
@@ -450,6 +451,74 @@ static void setup_draw_state(void) {
     glEnableClientState(GL_COLOR_ARRAY);
 }
 
+// The clocks the game runs at; asked again now and then in case the console changed them while it slept.
+static void set_clocks(void) {
+#ifdef NGU_VITA_FAST_CLOCKS
+    scePowerSetArmClockFrequency(444);
+    scePowerSetGpuClockFrequency(222);
+#else
+    scePowerSetArmClockFrequency(333);
+    scePowerSetGpuClockFrequency(166);
+#endif
+    scePowerSetBusClockFrequency(222);
+    scePowerSetGpuXbarClockFrequency(166);
+}
+
+// The game cannot start: say why in the console's own message box, then close.
+static void start_failed(int code) {
+    char text[256];
+    snprintf(text, sizeof text, code == 1 ? "The game data is missing or damaged. Copy ngu.pak, prepared on your computer, to " DATA_DIR "/ngu.pak."
+             : "The game data cannot be read (error %d). Prepare ngu.pak again on your computer and copy it to " DATA_DIR "/ngu.pak.", code);
+    SceMsgDialogUserMessageParam message = {.buttonType = SCE_MSG_DIALOG_BUTTON_TYPE_OK, .msg = (const SceChar8 *)text};
+    SceMsgDialogParam param;
+    sceMsgDialogParamInit(&param);
+    param.mode = SCE_MSG_DIALOG_MODE_USER_MSG;
+    param.userMsgParam = &message;
+    int shown = sceMsgDialogInit(&param);
+    hlog("[host] start failed: %s (dialog 0x%08x)\n", text, (unsigned)shown);
+    while (shown >= 0 && sceMsgDialogGetStatus() == SCE_COMMON_DIALOG_STATUS_RUNNING) {
+        glClear(GL_COLOR_BUFFER_BIT);
+        vglSwapBuffers(GL_TRUE);
+    }
+    sceKernelExitProcess(0);
+}
+
+// The picture the console shows while it starts the application stays on screen while the scene is read (about 8 s).
+static void loading_picture(void) {
+    setup_draw_state();
+    glClearColor(0.12f, 0.16f, 0.22f, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+    png_image png = {.version = PNG_IMAGE_VERSION};
+    uint8_t *pixels = NULL;
+    if (png_image_begin_read_from_file(&png, "app0:sce_sys/pic0.png")) {
+        png.format = PNG_FORMAT_RGBA;
+        pixels = malloc(PNG_IMAGE_SIZE(png));
+        if (pixels && png_image_finish_read(&png, NULL, pixels, 0, NULL)) {
+            static const float corners[] = {0, 0, 960, 0, 0, 544, 960, 544}, uv[] = {0, 0, 1, 0, 0, 1, 1, 1};
+            static const uint8_t white[16] = {255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255};
+            GLuint texture;
+            glGenTextures(1, &texture);
+            bind_texture(texture);
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, png.width, png.height, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
+            glVertexPointer(2, GL_FLOAT, 0, corners);
+            glTexCoordPointer(2, GL_FLOAT, 0, uv);
+            glColorPointer(4, GL_UNSIGNED_BYTE, 0, white);
+            glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+            PERF(save_shot(PROFILE_DIR "/shot9000.tga"));
+            vglSwapBuffers(GL_FALSE);
+            glFinish();
+            bind_texture(g_white);
+            glDeleteTextures(1, &texture);
+            free(pixels);
+            return;
+        }
+    }
+    hlog("[host] loading picture: %s\n", png.message);
+    png_image_free(&png);
+    free(pixels);
+    vglSwapBuffers(GL_FALSE);
+}
+
 // R: draw one published list and present it
 static void draw_slot(const Slot *s, uint64_t *upload_us) {
     (void)upload_us;
@@ -683,16 +752,9 @@ static int game_thread(SceSize args, void *argp) {
     hlog("[host] Starting %s\n", PROFILE_DIR);
     sceTouchSetSamplingState(SCE_TOUCH_PORT_FRONT, SCE_TOUCH_SAMPLING_STATE_START);
     sceCtrlSetSamplingMode(SCE_CTRL_MODE_ANALOG);
-#ifdef NGU_VITA_FAST_CLOCKS
-    scePowerSetArmClockFrequency(444);
-    scePowerSetGpuClockFrequency(222);
-#else
-    scePowerSetArmClockFrequency(333);
-    scePowerSetGpuClockFrequency(166);
-#endif
-    scePowerSetBusClockFrequency(222);
-    scePowerSetGpuXbarClockFrequency(166);
-    hlog("[host] Clocks CPU=%d MHz GPU=%d MHz\n", scePowerGetArmClockFrequency(), scePowerGetGpuClockFrequency());
+    set_clocks();
+    int cpu_mhz = scePowerGetArmClockFrequency();
+    hlog("[host] Clocks CPU=%d MHz GPU=%d MHz\n", cpu_mhz, scePowerGetGpuClockFrequency());
 
     SceKernelFreeMemorySizeInfo info = {.size = sizeof info};
     sceKernelGetFreeMemorySize(&info);
@@ -710,21 +772,14 @@ static int game_thread(SceSize args, void *argp) {
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, one);
     glGenTextures(1, &g_atlas);
 
-    // simple loading screen (one colour)
-    glClearColor(0.12f, 0.16f, 0.22f, 1);
-    glClear(GL_COLOR_BUFFER_BIT);
-    vglSwapBuffers(GL_FALSE);
+    loading_picture();
 
     uint64_t load_start = now_us();
     ngu_set_host_tuning(31); /* background autosave, single-writer storage, fonts worker, layout timing, console mode always on */
     int r = ngu_init(DATA_DIR, 960, 544);
     hlog("[host] ngu_init -> %d in %llu ms\n", r, (unsigned long long)((now_us() - load_start) / 1000));
     if (r != 0) {
-        for (;;) {
-            glClearColor(0.5f, 0, 0, 1);
-            glClear(GL_COLOR_BUFFER_BIT);
-            vglSwapBuffers(GL_FALSE);
-        }
+        start_failed(r);
     }
     sceKernelGetFreeMemorySize(&info);
     hlog("[host] Free user RAM after initialization: %d MiB\n", (int)(info.size_user >> 20));
@@ -778,6 +833,13 @@ static int game_thread(SceSize args, void *argp) {
         uint64_t now = now_us();
         float dt = (now - prev) / 1000000.0f;
         prev = now;
+        // on the charger the game goes on when the screen turns off (an idle game left alone); on battery the console sleeps
+        static uint64_t awake;
+        if (now - awake > 10000000) {
+            awake = now;
+            if (scePowerGetArmClockFrequency() != cpu_mhz) set_clocks();
+            if (scePowerIsPowerOnline()) sceKernelPowerTick(SCE_KERNEL_POWER_TICK_DISABLE_AUTO_SUSPEND);
+        }
         int res = atomic_exchange(&g_ime_res, 0);
         if (res) {
             ngu_text_submit(g_ime_out, res == 1);
