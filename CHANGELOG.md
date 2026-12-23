@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - The console's start picture stays on screen while the game loads (about 8 seconds), instead of a plain dark screen.
+- A quick press during a long frame (a page that opens, a heavy save) is no longer lost: every sample the console took since the last frame is read.
 - When the game data is missing or damaged, a message says what to copy and where, instead of a red screen.
 - On the charger the game goes on when the screen turns off, instead of being put to sleep: it plays alone. On battery the console sleeps as before, and the time is caught up on waking.
 - Published files carry a signed proof of where they were built (`gh attestation verify <file> --repo vallfrr/nguidle-vita`).
