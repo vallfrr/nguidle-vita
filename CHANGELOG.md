@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-23
+
+- Use engine `v0.12.31`: with hacks, augments, blood magic, wishes and every NGU at work, a very late game could fall to 57 % of real time; it now keeps more than 80 %. A game opened after a long absence with hacks running opens up to three times faster.
+
 ## [0.2.4] - 2026-12-23
 
 - Use engine `v0.12.30`: a late game is lighter on every page. With every NGU running it could fall to half of real time; it now keeps 95 % or more. Save Game and Load Game open four times faster when the slots are used.
