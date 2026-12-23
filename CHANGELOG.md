@@ -2,9 +2,12 @@
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-23
+## [0.2.1] - 2026-12-23
 
-- Use engine `v0.12.25`. The game keeps its real speed on every page (it could fall to 64 %), opens in a fraction of the time, holds for about 0.1 s at an autosave instead of 0.2 to 0.34 s, and announces a save that cannot be written. Every page was laid out again for the screen, every control is reached with the d-pad, and the texts name the console's buttons. The previous `ngu.pak` still works; one prepared again is smaller and opens faster.
+Version 0.2.0 was built but not published.
+
+- Fix: every 15 or 30 minutes the game stopped for 1.3 to 4.4 seconds, when it boosts and merges items by itself.
+- Use engine `v0.12.26`. The game keeps its real speed on every page (it could fall to 64 %), opens in a fraction of the time, holds for about 0.1 s at an autosave instead of 0.2 to 0.34 s, and announces a save that cannot be written. Every page was laid out again for the screen, every control is reached with the d-pad, and the texts name the console's buttons. The previous `ngu.pak` still works; one prepared again is smaller and opens faster.
 - The right stick scrolls (no free cursor), and the scale is 100, 110 or 120 %.
 - `tools/vita-trace.py` reports the game's speed against real time and `tools/vita-budget.py` fails under 99 % (scenario `speed`). New scenario `menus` captures every page. `tools/vita-cycle.sh` drives two consoles, stops when the test save is not uploaded, and downloads a cut screenshot again.
 - The Linux preparation program is packed by a fixed, verified version of `appimagetool`, and the repository check refuses a player's save or profile database.
