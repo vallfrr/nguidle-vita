@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.8] - 2026-12-24
+
+- Use engine `v0.12.34`: the texts of Learn start at their top with their first line whole, a page with nothing to read shows no scroll bar, and the crown of a boss no longer covers its name.
+
 ## [0.2.7] - 2026-12-23
 
 - Use engine `v0.12.33`: long texts scroll to their end, each tab opens at its top, and the rows of the Steam achievements are evenly spaced.
