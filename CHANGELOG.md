@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Fix version 0.2.6 slowly losing video memory while it stayed open (about 6 MB per hour): vitaGL now releases its buffers on the display thread instead of a separate thread that could forget some of them.
+
 ## [0.2.6] - 2026-12-23
 
 - Use engine `v0.12.32`: titles and texts keep room around them on every page, and the screen shown after an absence costs less than half as much to draw.
