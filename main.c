@@ -846,9 +846,16 @@ static int game_thread(SceSize args, void *argp) {
             atomic_store(&g_ime_active, 0);
         }
         PERF(uint64_t tl = now_us());
-        SceCtrlData sample;
-        if (sceCtrlPeekBufferPositive(0, &sample, 1) > 0) pad = sample;
         int ime = atomic_load(&g_ime_active);
+        // the console samples the buttons at every refresh: a press begun and ended during a long frame counts too
+        SceCtrlData samples[16];
+        int count = sceCtrlPeekBufferPositive(0, samples, 16);
+        uint64_t seen = pad.timeStamp;
+        for (int i = 0; i < count; i++) {
+            if (samples[i].timeStamp <= pad.timeStamp) continue;
+            if (seen && pad.timeStamp > seen && samples[i].buttons != pad.buttons) pad_update(&pad, now, 0, !ime && !down);
+            pad = samples[i];
+        }
         pad_update(&pad, now, dt, !ime && !down);
         PERF(uint64_t input_us = now_us() - tl);
         if (!ime) ngu_frame(dt, tx, ty, down);
