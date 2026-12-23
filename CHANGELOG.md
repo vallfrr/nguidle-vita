@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Published files carry a signed proof of where they were built (`gh attestation verify <file> --repo vallfrr/nguidle-vita`).
+
 ## [0.2.1] - 2026-12-23
 
 Version 0.2.0 was built but not published.
