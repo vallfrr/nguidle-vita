@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The console's start picture stays on screen while the game loads (about 8 seconds), instead of a plain dark screen.
+- On the charger the game goes on when the screen turns off, instead of being put to sleep: it plays alone. On battery the console sleeps as before, and the time is caught up on waking.
 - Published files carry a signed proof of where they were built (`gh attestation verify <file> --repo vallfrr/nguidle-vita`).
 
 ## [0.2.1] - 2026-12-23
