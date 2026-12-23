@@ -1,0 +1,76 @@
+# Hand-written: the controller alone, as a player: Welcome Back closed with cross, every page by R with the control it opens on,
+# then a question (Rebirth, refused with circle) and moves there and back (FIXTURE=<save>).
+0 mark boot
+0 click Load Autosave
+150 shot
+170 pad a
+230 shot
+250 pad n
+310 shot
+330 pad n
+390 shot
+410 pad n
+470 shot
+490 pad n
+550 shot
+570 pad n
+630 shot
+650 pad n
+710 shot
+730 pad n
+790 shot
+810 pad n
+870 shot
+890 pad n
+950 shot
+970 pad n
+1030 shot
+1050 pad n
+1110 shot
+1130 pad n
+1190 shot
+1210 pad n
+1270 shot
+1290 pad n
+1350 shot
+1370 pad n
+1430 shot
+1450 pad n
+1510 shot
+1530 pad n
+1590 shot
+1610 pad n
+1670 shot
+1690 pad n
+1750 shot
+1770 pad n
+1830 shot
+1850 pad n
+1910 shot
+1930 pad n
+1990 shot
+2010 pad n
+2070 shot
+2090 pad n
+2150 shot
+2170 menu 23
+2230 pad a
+2260 shot
+2280 pad b
+2310 shot
+2322 pad d
+2334 pad r
+2346 pad d
+2358 pad l
+2370 pad l
+2382 pad u
+2394 pad u
+2406 pad r
+2418 pad r
+2430 pad d
+2442 pad d
+2454 pad l
+2466 pad l
+2478 pad u
+2498 shot
+2538 end
