@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Pictures and fonts are read on the third core: the Bottomless Pit no longer holds the game for a third of a second when it opens, and pages open 5 to 10 % faster.
+
 ## [0.2.5] - 2026-12-23
 
 - Use engine `v0.12.31`: with hacks, augments, blood magic, wishes and every NGU at work, a very late game could fall to 57 % of real time; it now keeps more than 80 %. A game opened after a long absence with hacks running opens up to three times faster.
