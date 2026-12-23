@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-23
+
+- Use engine `v0.12.27`: the d-pad and the stick go where they point on every page, each page opens on the control one comes for, circle returns to the page one came from, and pages open faster (45 ms on average instead of 136). The game is saved three seconds after the last press.
 - The console's start picture stays on screen while the game loads (about 8 seconds), instead of a plain dark screen.
 - A quick press during a long frame (a page that opens, a heavy save) is no longer lost: every sample the console took since the last frame is read.
 - When the game data is missing or damaged, a message says what to copy and where, instead of a red screen.
