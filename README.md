@@ -28,9 +28,9 @@ Vita build onward.
   triangle shows or hides the information of the selected controls.
 - L and R (tap) change menu; L held shows every menu; R held then a button gives the game's keyboard shortcuts (R + L changes
   the page of the adventure skills).
-- Start opens Settings, Select opens Info 'n Stuff. The right stick moves a free cursor.
+- Start opens Settings, Select opens Info 'n Stuff. The right stick scrolls.
 - Numbers are typed on an in-game pad; names use the Vita keyboard. The touchscreen supports taps and dragging.
-- The console mode is always on; the scale (100 to 130 %, 120 % by default) is in Settings, page 2.
+- The console mode is always on; the scale (100, 110 or 120 %, 120 % by default) is in Settings, page 2.
 
 ## Build
 
@@ -86,7 +86,8 @@ comparisons.
 Reproducible measurements: `bash tools/vita-cycle.sh tour <label>` builds, installs, runs the scripted `tour` scenario
 and writes `summary.json` and `meta.json` (commits, package, build switches, clocks) under the workspace's
 `traces/vita-60/<label>/`. `python3 tools/vita-budget.py <that folder> [--baseline summary.json]` compares it with the
-versioned budgets in `budgets.json` and the reference in `perf/` and exits with an error on a regression over the limit; the 16.7 ms goal is reported but not enforced. A performance figure may be published only
+versioned budgets in `budgets.json` and the reference in `perf/` and exits with an error on a regression over the limit; the 16.7 ms goal is reported but not enforced.
+The `speed` scenario opens the heaviest pages, without screenshots, and fails when the game runs under 99 % of real time. A performance figure may be published only
 with the commit and configuration that `meta.json` records; the counters were repaired in lot 4 (one consistent snapshot
 per window), so figures taken before that are historical.
 
@@ -127,11 +128,11 @@ The Vita created and reloaded a test save that the PC also read. Other
 hardware checks covered legacy autosave migration, a fresh game, touch
 inventory dragging, dropdown and combat controls, and right-stick scrolling.
 
-On the scripted `tour` scenario the render loop averages 59.9 FPS, but the work per frame has a
-p99 of about 49 to 51 ms against a 16.7 ms goal, so dense menus still miss refreshes (two runs, 444/222 MHz,
-see `perf/tour-baseline.json`). Advanced-save focus feedback exceeds two refreshes (earlier measurement).
-Sleep/resume and save naming with the system keyboard still need device
-verification. The full [hardware audit](https://github.com/vallfrr/nguidle-rust/blob/main/docs/VITA.md)
+On the scripted `speed` scenario (23 December 2026, two consoles, 444/222 MHz, saves with everything unlocked and from
+the middle of the game), the game keeps 100 to 101 % of real time. The display loop stays at 60 a second, but opening a dense
+page takes 0.3 to 0.5 s and an autosave holds the game for about 0.1 s, so the 16.7 ms goal is not met there. Every control
+of every page was reached and pressed with the buttons, on the PC with the console's layout. A real sleep of more than an
+hour still needs a hand test. The full [hardware audit](https://github.com/vallfrr/nguidle-rust/blob/main/docs/VITA.md)
 includes figures for both runtime variants, known stalls and verification steps.
 
 ## License

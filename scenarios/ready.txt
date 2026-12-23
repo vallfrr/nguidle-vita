@@ -1,0 +1,22 @@
+# Short check of a console on an advanced save: a few screens, two scrolls.
+0 mark boot
+0 click Load Autosave
+100 shot
+115 click On To The Game!
+300 mark menu3
+300 menu 3
+345 shot
+360 mark menu4
+360 menu 4
+405 shot
+420 mark menu8
+420 menu 8
+465 shot
+480 mark menu53
+480 menu 53
+525 shot
+540 mark menu0
+540 menu 0
+555 pad vv
+600 shot
+630 end

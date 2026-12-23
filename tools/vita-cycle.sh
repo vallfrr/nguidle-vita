@@ -4,7 +4,8 @@
 #   -> download trace/log -> analyze -> short verdict (<= 25 lines). Raw output goes to work/traces/vita-60/<label>/.
 # Needs (WSL): a paired Vita agent, VitaSDK and the data pack on the console.
 # Options by environment: NO_BUILD=1 (reuse the last package), FIXTURE=<save file> (copied to bench/save/NGUSaveSteam.txt),
-#   BUILD_VARS="NGU_VITA_FAST_CLOCKS=OFF ..." (extra CMake switches), BASELINE=<summary.json>.
+#   BUILD_VARS="NGU_VITA_FAST_CLOCKS=OFF ..." (extra CMake switches), BASELINE=<summary.json>,
+#   VITA_CONSOLE=<suffix> with its own VITA_AGENT: a second console (its installed package is remembered apart).
 # Stops with ONE line on: console unreachable, build failure, no end marker (crash or far too slow), trace missing.
 set -uo pipefail
 benchmark_build=${NGU_VITA_BUILD_DIR:-}
@@ -23,15 +24,18 @@ if [ -z "${NO_BUILD:-}" ]; then
   env NGU_VITA_BENCHMARK=ON ${BUILD_VARS:-} bash "$NGU_VITA_REPO/build.sh" > "$OUT/build.log" 2>&1 || { echo "build failed:"; tail -8 "$OUT/build.log"; exit 4; }
 fi
 PKG=$NGU_VITA_BUILD_DIR/nguidle.vpk; SUM=$(sha256sum < "$PKG" | cut -c1-16)
-if [ "$(cat "$TRACES/.last-deployed" 2>/dev/null)" != "$SUM" ]; then
+if [ "$(cat "$TRACES/.last-deployed${VITA_CONSOLE:-}" 2>/dev/null)" != "$SUM" ]; then
   bash "$NGU_VITA_REPO/deploy.sh" > "$OUT/deploy.log" 2>&1 || { echo "install failed:"; tail -4 "$OUT/deploy.log"; exit 5; }
-  echo "$SUM" > "$TRACES/.last-deployed"
+  echo "$SUM" > "$TRACES/.last-deployed${VITA_CONSOLE:-}"
 fi
 B=ux0:data/nguidle/bench
 for f in trace.bin done.txt host.txt; do A fs trash $B/$f > /dev/null 2>&1; done
 A fs trash ux0:data/nguidle/log.txt > /dev/null 2>&1
 [ -z "${KEEP_SAVES:-}" ] && A fs trash $B/save > /dev/null 2>&1  # scenarios start from a clean profile (a stale slot asks to overwrite)
-[ -n "${FIXTURE:-}" ] && A fs upload "$FIXTURE" $B/save/NGUSaveSteam.txt --overwrite > /dev/null 2>&1
+if [ -n "${FIXTURE:-}" ]; then  # the folder was just trashed: without it the upload fails and the run starts on an empty profile
+  A fs mkdir $B/save > /dev/null 2>&1
+  A fs upload "$FIXTURE" $B/save/NGUSaveSteam.txt --overwrite > "$OUT/fixture.log" 2>&1 || { echo "save upload failed: $(tail -c 200 "$OUT/fixture.log")"; exit 6; }
+fi
 # the agent skips an upload whose content it already sent once (even if the file was removed since): make every upload unique
 { cat "$SC"; echo "# run $(date +%s)"; } > "$OUT/scenario.txt"
 A fs upload "$OUT/scenario.txt" $B/scenario.txt --overwrite > "$OUT/upload.log" 2>&1 || { echo "scenario upload failed"; exit 6; }
@@ -56,8 +60,13 @@ A app close NGUI00001 > /dev/null 2>&1
 if grep -qE '^[0-9]+ shot' "$SC"; then
   mkdir -p "$OUT/shots"
   for n in $(seq 1 $(grep -cE '^[0-9]+ shot' "$SC")); do
-    A fs download $B/shot$n.tga "$OUT/shots/shot$n.tga" > /dev/null 2>&1; A fs trash $B/shot$n.tga > /dev/null 2>&1
-    [ -s "$OUT/shots/shot$n.tga" ] && python3 tools/tga2png.py "$OUT/shots/shot$n.tga" 2>/dev/null
+    for try in 1 2 3 4; do
+      rm -f "$OUT/shots/shot$n.tga"; A fs download $B/shot$n.tga "$OUT/shots/shot$n.tga" > /dev/null 2>&1
+      [ "$(stat -c %s "$OUT/shots/shot$n.tga" 2>/dev/null || echo 0)" -ge 2088978 ] && break; sleep 3
+    done
+    if [ "$(stat -c %s "$OUT/shots/shot$n.tga" 2>/dev/null || echo 0)" -ge 2088978 ]; then
+      python3 tools/tga2png.py "$OUT/shots/shot$n.tga" 2>/dev/null && A fs trash $B/shot$n.tga > /dev/null 2>&1
+    else echo "lost shot$n"; fi
   done
   echo "screenshots: $(ls "$OUT/shots"/*.png 2>/dev/null | wc -l) in $OUT/shots"
 fi

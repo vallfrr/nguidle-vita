@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a console measurement against the versioned budgets (budgets.json) and an optional baseline.
+"""Check a console measurement against the versioned budgets (budgets.json) and, where the budget asks for it, a baseline.
 
    python tools/vita-budget.py <measurement folder> [--baseline file.json]
 
@@ -29,11 +29,18 @@ def check(summary, meta, budgets, baseline=None):
     lines, failed = [], False
     p99 = summary["p99"]
     lines.append(f"p99 {p99:.1f} ms; goal {budget['goal_p99_ms']} ms: {'met' if p99 <= budget['goal_p99_ms'] else 'not met (not enforced)'}")
-    if baseline is None:
-        return 2, ["untrusted: no baseline measurement to compare with (perf/<scenario>-baseline.json or --baseline)"]
-    limit = baseline["p99"] * (1 + budget["max_regression_percent"] / 100)
-    failed = p99 > limit
-    lines.append(f"p99 vs baseline {baseline['p99']:.1f} ms (limit {limit:.1f} ms): {'FAIL' if failed else 'ok'}")
+    if "min_speed" in budget:
+        if "speed" not in summary:
+            return 2, ["untrusted: the trace does not give the game speed"]
+        failed = summary["speed"] < budget["min_speed"]
+        lines.append(f"game speed {100 * summary['speed']:.1f}% of real time (at least {100 * budget['min_speed']:.0f}%): {'FAIL' if failed else 'ok'}")
+    if "max_regression_percent" in budget:
+        if baseline is None:
+            return 2, ["untrusted: no baseline measurement to compare with (perf/<scenario>-baseline.json or --baseline)"]
+        limit = baseline["p99"] * (1 + budget["max_regression_percent"] / 100)
+        slower = p99 > limit
+        failed = failed or slower
+        lines.append(f"p99 vs baseline {baseline['p99']:.1f} ms (limit {limit:.1f} ms): {'FAIL' if slower else 'ok'}")
     lines.append(
         f"scenario {meta['scenario']}, vita {meta['vita_commit']}, engine {meta['engine_commit']}, package {meta['package']}, "
         f"build {meta['build_vars'] or 'default'}, clocks {meta.get('clocks', 'unknown')}"

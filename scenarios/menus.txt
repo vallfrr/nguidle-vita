@@ -1,0 +1,164 @@
+# menus: a capture of every menu as it opens (1, 2, 27, 46 and 47 are not pages a player can open)
+0 mark boot
+0 click Load Autosave
+115 click On To The Game!
+300 mark menu0
+300 menu 0
+330 shot
+336 mark menu3
+336 menu 3
+366 shot
+372 mark menu4
+372 menu 4
+402 shot
+408 mark menu5
+408 menu 5
+438 shot
+444 mark menu6
+444 menu 6
+474 shot
+480 mark menu7
+480 menu 7
+510 shot
+516 mark menu8
+516 menu 8
+546 shot
+552 mark menu9
+552 menu 9
+582 shot
+588 mark menu10
+588 menu 10
+618 shot
+624 mark menu11
+624 menu 11
+654 shot
+660 mark menu12
+660 menu 12
+690 shot
+696 mark menu13
+696 menu 13
+726 shot
+732 mark menu14
+732 menu 14
+762 shot
+768 mark menu15
+768 menu 15
+798 shot
+804 mark menu16
+804 menu 16
+834 shot
+840 mark menu17
+840 menu 17
+870 shot
+876 mark menu18
+876 menu 18
+906 shot
+912 mark menu19
+912 menu 19
+942 shot
+948 mark menu20
+948 menu 20
+978 shot
+984 mark menu21
+984 menu 21
+1014 shot
+1020 mark menu22
+1020 menu 22
+1050 shot
+1056 mark menu23
+1056 menu 23
+1086 shot
+1092 mark menu24
+1092 menu 24
+1122 shot
+1128 mark menu25
+1128 menu 25
+1158 shot
+1164 mark menu26
+1164 menu 26
+1194 shot
+1236 mark menu28
+1236 menu 28
+1266 shot
+1272 mark menu29
+1272 menu 29
+1302 shot
+1308 mark menu30
+1308 menu 30
+1338 shot
+1344 mark menu31
+1344 menu 31
+1374 shot
+1380 mark menu32
+1380 menu 32
+1410 shot
+1416 mark menu33
+1416 menu 33
+1446 shot
+1452 mark menu34
+1452 menu 34
+1482 shot
+1488 mark menu35
+1488 menu 35
+1518 shot
+1524 mark menu36
+1524 menu 36
+1554 shot
+1560 mark menu37
+1560 menu 37
+1590 shot
+1596 mark menu38
+1596 menu 38
+1626 shot
+1632 mark menu39
+1632 menu 39
+1662 shot
+1668 mark menu40
+1668 menu 40
+1698 shot
+1704 mark menu41
+1704 menu 41
+1734 shot
+1740 mark menu42
+1740 menu 42
+1770 shot
+1776 mark menu43
+1776 menu 43
+1806 shot
+1812 mark menu44
+1812 menu 44
+1842 shot
+1848 mark menu45
+1848 menu 45
+1878 shot
+1956 mark menu48
+1956 menu 48
+1986 shot
+1992 mark menu49
+1992 menu 49
+2022 shot
+2028 mark menu50
+2028 menu 50
+2058 shot
+2064 mark menu51
+2064 menu 51
+2094 shot
+2100 mark menu52
+2100 menu 52
+2130 shot
+2136 mark menu53
+2136 menu 53
+2166 shot
+2172 mark menu54
+2172 menu 54
+2202 shot
+2208 mark menu55
+2208 menu 55
+2238 shot
+2244 mark menu56
+2244 menu 56
+2274 shot
+2280 mark menu57
+2280 menu 57
+2310 shot
+2325 end
