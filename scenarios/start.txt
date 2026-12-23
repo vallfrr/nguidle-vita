@@ -1,0 +1,23 @@
+# Hand-written: a new game with cross alone, from the first screen to the tutorial, then the save screens during the game (no FIXTURE).
+0 mark boot
+30 shot
+40 pad a
+80 shot
+90 pad a
+130 shot
+140 pad a
+220 shot
+230 pad a
+290 shot
+300 pad a
+330 pad a
+360 shot
+380 click Save Game
+420 shot
+430 pad a
+460 shot
+470 pad a
+500 shot
+510 pad b
+550 shot
+600 end

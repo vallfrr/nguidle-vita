@@ -53,6 +53,12 @@ def mark_of(r):
     i = r.get("marks", 0)
     return marks[i - 1] if 0 < i <= len(marks) else (f"mark{i}" if i else "start")
 
+if "t_us" in rows[0]:  # the console's clock is 32 bits wide: it starts again every 71.6 minutes
+    turns = last = 0
+    for r in rows:
+        turns += r["t_us"] < last
+        last = r["t_us"]
+        r["t_us"] += turns << 32
 ms = [work(r) / 1000 for r in rows]
 if "t_us" in rows[0] and len(rows) > 10:
     iv = [(b["t_us"] - c["t_us"]) / 1000 for c, b in zip(rows, rows[1:]) if 0 < b["t_us"] - c["t_us"] < 5_000_000]
