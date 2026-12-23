@@ -23,11 +23,11 @@ Vita build onward.
 
 ## Controls
 
-- D-pad or left stick moves the selection; on an allocation row (+ / - / Cap) left and right take away and add.
-- Cross presses the selection (and picks up / puts down an item); circle goes back; square is the right click ("Cap" on a row);
+- D-pad or left stick moves the selection; the opposite direction returns to the control just left. Each page opens on its main button.
+- Cross presses the selection (and picks up / puts down an item); circle goes back; square is the right click;
   triangle shows or hides the information of the selected controls.
 - L and R (tap) change menu; L held shows every menu; R held then a button gives the game's keyboard shortcuts (R + L changes
-  the page of the adventure skills).
+  the page of the adventure skills); R + left or right turns the pages of a list.
 - Start opens Settings, Select opens Info 'n Stuff. The right stick scrolls.
 - Numbers are typed on an in-game pad; names use the Vita keyboard. The touchscreen supports taps and dragging.
 - The console mode is always on; the scale (100, 110 or 120 %, 120 % by default) is in Settings, page 2.
