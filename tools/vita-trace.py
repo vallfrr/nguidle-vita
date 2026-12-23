@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Summarizes a per-frame trace (docs/VITA-60.md) in about 25 lines: where the time goes, which action and menu cause spikes.
-   python tools/vita-trace.py <trace.csv|trace.bin> [--scenario FILE] [--log FILE] [--budget MS] [--baseline FILE.json] [--save FILE.json]
+   python tools/vita-trace.py <trace.csv|trace.bin> [--scenario FILE] [--log FILE] [--host FILE] [--budget MS] [--baseline FILE.json] [--save FILE.json]
 CSV columns include frame,tick,steps,instr,menu,action,marks,logic_us,emit_us,work_us,layout_us,draw_us,swap_us,upload_us.
 Older PC CSV traces use total_us.
 .bin = the Vita host's records: 'NGUT', u32 count, then 16 little-endian u32 per frame:
 frame,t_us,work_us,logic,layout,emit,draw,swap,upload,tick,steps,instr,menu,action,marks,flags."""
-import sys, struct, json, argparse, statistics as st
+import sys, struct, json, argparse, re, statistics as st
 
 ap = argparse.ArgumentParser()
 ap.add_argument("trace"); ap.add_argument("--scenario"); ap.add_argument("--log")
-ap.add_argument("--budget", type=float, default=16.7); ap.add_argument("--baseline"); ap.add_argument("--save")
+ap.add_argument("--budget", type=float, default=16.7); ap.add_argument("--baseline"); ap.add_argument("--save"); ap.add_argument("--host")
 a = ap.parse_args()
 
 COLS = "frame t_us work_us logic_us layout_us emit_us draw_us swap_us upload_us tick steps instr menu action marks flags".split()
@@ -103,6 +103,16 @@ big = [rows[i].get("tick", 0) for i in range(len(ms)) if ms[i] > 3 * max(out["p5
 gaps = [b - c for c, b in zip(big, big[1:]) if b - c > 3]
 if len(gaps) >= 4:
     print(f"spikes > 3x median: {len(big)}; typical spacing {st.median(gaps):.0f} ticks (~{st.median(gaps) / 30:.1f} s of game time)")
+
+# free video memory (display RAM + physically contiguous) after the first minute: the first third of the run against the last
+if a.host:
+    free = [(float(m[1]), int(m[2]) + int(m[3])) for m in re.finditer(r"^\[perf\] t=([\d.]+)s .*vgl_free_kib=(\d+)/\d+/(\d+)", open(a.host, errors="replace").read(), re.M) if float(m[1]) >= 60]
+    if len(free) >= 60:  # five minutes, one line every five seconds
+        n = len(free) // 3
+        early, late = (st.median(k for _, k in part) for part in (free[:n], free[-n:]))
+        loss = (early - late) / ((free[-1][0] - free[0][0]) * 2 / 3 / 60)
+        out["video_loss_kib_min"] = round(loss, 1)
+        print(f"free video memory {early:.0f} -> {late:.0f} KiB ({-loss:+.1f} KiB a minute){'; LEAK?' if loss > 40 else ''}")
 
 if a.save: json.dump(out, open(a.save, "w"))
 if a.baseline:

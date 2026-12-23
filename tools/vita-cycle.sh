@@ -87,6 +87,6 @@ clocks = re.search(r"Clocks [^\n]*", host)
 json.dump({"scenario": scenario, "vita_commit": git("rev-parse", "--short=12", "HEAD"), "engine_commit": git("-C", "engine", "rev-parse", "--short=12", "HEAD"),
            "package": package, "build_vars": build_vars, "clocks": clocks.group(0)[7:].strip() if clocks else "unknown"}, open(out + "/meta.json", "w"))
 PY
-python3 tools/vita-trace.py "$OUT/trace.bin" --scenario "$SC" --log "$OUT/log.txt" --save "$OUT/summary.json" "${EXTRA[@]}" | tee "$OUT/report.txt"
+python3 tools/vita-trace.py "$OUT/trace.bin" --scenario "$SC" --log "$OUT/log.txt" --host "$OUT/host.txt" --save "$OUT/summary.json" "${EXTRA[@]}" | tee "$OUT/report.txt"
 grep -a "\[autoplay\] check" "$OUT/log.txt" | head -3
 python3 tools/vita-budget.py "$OUT" ${BASELINE:+--baseline "$BASELINE"} || true  # the verdict is informational here; CI-style gating uses the exit code
