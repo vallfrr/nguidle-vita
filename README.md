@@ -121,9 +121,8 @@ The older `ux0:data/ngu/` folder is no longer used and can be deleted.
 
 ## Device verification
 
-The interpreter preview completed a 30-minute advanced-save run on hardware.
-The game clock followed wall time and memory stabilized after loading menus
-and textures. Seven panels were compared with desktop captures at 960 × 544.
+On two consoles, one hour of play on a late save (a page opened every two seconds)
+kept 100.0 % of real time, with flat memory and no error. Seven panels were compared with desktop captures at 960 × 544.
 The Vita created and reloaded a test save that the PC also read. Other
 hardware checks covered legacy autosave migration, a fresh game, touch
 inventory dragging, dropdown and combat controls, and right-stick scrolling.
@@ -132,8 +131,8 @@ On the scripted `speed` scenario (23 December 2026, two consoles, 444/222 MHz, s
 the middle of the game), the game keeps 100 to 101 % of real time. The display loop stays at 60 a second, but opening a dense
 page takes 0.3 to 0.5 s and an autosave holds the game for about 0.1 s, so the 16.7 ms goal is not met there. Every control
 of every page was reached and pressed with the buttons, on the PC with the console's layout. A real sleep of more than an
-hour still needs a hand test. The full [hardware audit](https://github.com/vallfrr/nguidle-rust/blob/main/docs/VITA.md)
-includes figures for both runtime variants, known stalls and verification steps.
+hour still needs a hand test. The [Vita page](https://github.com/vallfrr/nguidle-rust/blob/main/docs/VITA.md)
+holds the figures and what was not checked.
 
 ## License
 
