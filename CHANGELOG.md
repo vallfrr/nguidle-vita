@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.13] - 2026-12-24
+
+- Use engine `v0.12.39`: at the 100 % scale, the Adventure log fills its frame, the MacGuffin bonuses scroll and the Item Daycare no longer shows a stray scroll bar, and thin border lines are drawn whole.
+
 ## [0.2.12] - 2026-12-24
 
 - Use engine `v0.12.38`: with numbers written in words, the totals of Gold Diggers and the HP of the player column stay on one line, off the edges.
