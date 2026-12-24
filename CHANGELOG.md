@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.14] - 2026-12-24
+
+- Use engine `v0.12.40`: the list of offline gains scrolls to its end, the Adventure log keeps its frame and its light background at every scale, and the credits of the title screen stay off the frame.
+
 ## [0.2.13] - 2026-12-24
 
 - Use engine `v0.12.39`: at the 100 % scale, the Adventure log fills its frame, the MacGuffin bonuses scroll and the Item Daycare no longer shows a stray scroll bar, and thin border lines are drawn whole.
