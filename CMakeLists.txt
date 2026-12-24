@@ -9,7 +9,7 @@ include("$ENV{VITASDK}/share/vita.cmake" REQUIRED)
 
 set(VITA_APP_NAME "NGU Idle")
 set(VITA_TITLEID "NGUI00001")
-set(VITA_VERSION "01.11")
+set(VITA_VERSION "01.12")
 
 set(NGU_RUST_LIB "" CACHE FILEPATH "Rust game archive")
 option(NGU_VITA_BENCHMARK "Benchmark with an isolated save directory" OFF)
