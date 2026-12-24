@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.9] - 2026-12-24
+
+- Use engine `v0.12.35`: the scroll bar of a page that does not move (Learn, Challenges, Stat Breakdowns) no longer disappears, and the side buttons of the Info and Beards pages stand off the frame.
+
 ## [0.2.8] - 2026-12-24
 
 - Use engine `v0.12.34`: the texts of Learn start at their top with their first line whole, a page with nothing to read shows no scroll bar, and the crown of a boss no longer covers its name.
