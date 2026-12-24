@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.15] - 2026-12-24
+
+- Use engine `v0.12.41`: time away (a sleep or a closed game) now pays the augments what the running game pays, as in the browser: no free level, and an augment no longer stands still when the gold is short.
+
 ## [0.2.14] - 2026-12-24
 
 - Use engine `v0.12.40`: the list of offline gains scrolls to its end, the Adventure log keeps its frame and its light background at every scale, and the credits of the title screen stay off the frame.
