@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.12] - 2026-12-24
+
+- Use engine `v0.12.38`: with numbers written in words, the totals of Gold Diggers and the HP of the player column stay on one line, off the edges.
+
 ## [0.2.11] - 2026-12-24
 
 - Use engine `v0.12.37`: a long list of MacGuffin bonuses scrolls with the right stick, and the Item Daycare no longer shows the scroll bar of the list behind it.
