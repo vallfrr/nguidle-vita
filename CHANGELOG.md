@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.16] - 2026-12-27
+
+- Use engine `v0.12.42`: AutoAdvance of Basic Training now works during time away: the next skills open and train as they would with the game left open.
+
 ## [0.2.15] - 2026-12-24
 
 - Use engine `v0.12.41`: time away (a sleep or a closed game) now pays the augments what the running game pays, as in the browser: no free level, and an augment no longer stands still when the gold is short.
