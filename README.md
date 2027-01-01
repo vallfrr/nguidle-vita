@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/img/adventure.png" alt="The Adventure page of NGU Idle on the PS Vita screen" width="100%">
+  <img src="docs/img/logo.png" alt="NGU Idle" width="100%">
 </p>
 
 # NGU Idle for PS Vita
@@ -171,7 +171,7 @@ Checked on two real consoles.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/img/training.png" alt="The Basic Training page"></td>
+<td width="50%"><img src="docs/img/adventure.png" alt="The Adventure page"></td>
 <td width="50%"><img src="docs/img/yggdrasil.png" alt="The Yggdrasil page"></td>
 </tr>
 </table>
@@ -213,7 +213,7 @@ NGU Idle belongs to 4G (somethingggg). This project is not affiliated with or en
 
 - No game file is included in this repository or in the downloads. The port only works with your own copy of the game, and checks it before doing anything.
 - Your original game folder is only read, never changed.
-- The screenshots show the game running in the port. The art in them belongs to its authors.
+- The logo, the banner and the art in the screenshots belong to their authors.
 - Please do not ask for game files in the issues.
 - You need a Vita with custom firmware. Install and use this port at your own risk.
 
